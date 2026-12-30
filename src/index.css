@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Plus Jakarta Sans (OFL) stands in for Avantt, the commercial face in the Figma file. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./assets/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@property --hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Palette from the Figma file. Colors are HSL triplets for Tailwind's hsl(var()). */
+@layer base {
+  :root {
+    --almost-black: 0 0% 4%; /* #0A0A0A */
+    --warm-sand: 33 46% 85%; /* #EADBC8 */
+    --dark-gray: 0 0% 31%; /* #4E4E4E */
+    --coral-red: 5 84% 60%; /* #EF5143 */
+    --sunset-orange: 31 100% 69%; /* #FFB261 */
+    --peach-cream: 35 100% 94%; /* #FFF3E2 */
+    --hairline: 0 0% 100% / 0.08; /* #FFFFFF14 */
+
+    --background: var(--almost-black);
+    --foreground: var(--warm-sand);
+    --card: 0 0% 8%;
+    --card-foreground: var(--warm-sand);
+    --popover: 0 0% 8%;
+    --popover-foreground: var(--warm-sand);
+    --primary: var(--warm-sand);
+    --primary-foreground: var(--almost-black);
+    --secondary: 0 0% 12%;
+    --secondary-foreground: var(--warm-sand);
+    --muted: 0 0% 14%;
+    --muted-foreground: 33 12% 62%;
+    --accent: var(--sunset-orange);
+    --accent-foreground: var(--almost-black);
+    --destructive: var(--coral-red);
+    --destructive-foreground: var(--almost-black);
+    --border: 0 0% 100% / 0.08;
+    --input: 0 0% 100% / 0.08;
+    --ring: var(--coral-red);
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scrollbar-color: hsl(var(--dark-gray)) hsl(var(--almost-black));
+  }
+
+  body {
+    @apply bg-background text-foreground font-display antialiased;
+    caret-color: hsl(var(--coral-red));
+  }
+
+  ::selection {
+    background: hsl(var(--sunset-orange));
+    color: hsl(var(--almost-black));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--coral-red));
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Trim the line box to cap height so names, avatars and dots center exactly
+     the way they do in Figma (text-box-trim). Browsers without it fall back to
+     a tight line-height. */
+  .cap-trim {
+    line-height: 0.95;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .wheel-name {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* --t: 0 = upcoming, 1 = reached (set per frame by the wheel).
+     --hover eases 0 -> 1 on hover/focus; registered so it can transition. */
+  .wheel-name {
+    --t: 0;
+    --unlit: 1;
+    transition: --hover 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .wheel-name:hover {
+      --hover: 1;
+    }
+  }
+  .wheel-name:focus-visible {
+    --hover: 1;
+  }
+
+  /* Hover: the row leans forward along the wheel and gray names warm toward sand. */
+  .wheel-name > * {
+    transform: translateX(calc(var(--hover) * var(--font, 48px) * 0.08));
+  }
+  .wheel-name__label {
+    color: color-mix(
+      in srgb,
+      hsl(var(--dark-gray)) calc(var(--unlit) * (1 - var(--hover) * 0.6) * 100%),
+      hsl(var(--warm-sand))
+    );
+  }
+
+  /* Dot -> portrait. The gray disc grows from the dot's spot to the full
+     circle; the portrait fades in inside the same circle and settles from a
+     slight zoom. Hovering an upcoming name gives the dot a small swell. */
+  .wheel-marker {
+    --tt: calc(var(--t) + (1 - var(--t)) * var(--hover) * 0.4);
+    --dot-x: calc(var(--m) * 0.06 + var(--dot) / 2);
+    --r: calc(var(--dot) / 2 + (var(--m) / 2 - var(--dot) / 2) * var(--tt));
+    --cx: calc(var(--dot-x) + (var(--m) / 2 - var(--dot-x)) * var(--tt));
+  }
+  .wheel-marker__disc,
+  .wheel-marker__photo {
+    clip-path: circle(var(--r) at var(--cx) 50%);
+  }
+  .wheel-marker__disc {
+    background: hsl(var(--dark-gray));
+  }
+  .wheel-marker__photo {
+    opacity: clamp(0, (var(--t) - 0.3) / 0.55, 1);
+  }
+  .wheel-marker__photo > * {
+    transform: scale(calc(1.25 - 0.25 * var(--t) + 0.08 * var(--hover) * var(--t)));
+  }
+
+  .quote-scroll {
+    scrollbar-width: none;
+  }
+  .quote-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
