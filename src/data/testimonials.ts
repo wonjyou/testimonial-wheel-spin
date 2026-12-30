@@ -24,7 +24,7 @@ export const testimonials: Testimonial[] = [
     name: "Amy Ton",
     avatar: amyTon,
     quote:
-      "Won is one of those teachers who can change your life--if you let him. He changed mine. In my four weeks of working directly with won, I've grown more as a designer than I have the past year and I owe a lot of my progress to him. Here’s why: brutally honest constructive feedback and high expectations. As a new designer, his critique sessions were invaluable to me. Won is going to tell you exactly why your design could use more work. He's not going to tell you it's good when it's not. But when he does, you know you really NAILED it--it's gonna feel like the best compliment you ever received and it means so much more coming from Won.",
+      "Won is one of those teachers who can change your life—if you let him. He changed mine. In my four weeks of working directly with won, I've grown more as a designer than I have the past year and I owe a lot of my progress to him. Here’s why: brutally honest constructive feedback and high expectations. As a new designer, his critique sessions were invaluable to me. Won is going to tell you exactly why your design could use more work. He's not going to tell you it's good when it's not. But when he does, you know you really NAILED it—it's gonna feel like the best compliment you ever received and it means so much more coming from Won.",
   },
   {
     id: "noel-artiles",
