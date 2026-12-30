@@ -88,7 +88,15 @@ function measure(): Geometry {
         show: Math.max(92 * s, Math.max(56, 72 * s) + 16) + Math.max(12, 16 * s) * 7.5 < 386 * s - 12,
       },
       pastOpacity: 1,
-      quote: { left: vw - quoteRight - quoteWidth, top: vh / 2, width: quoteWidth, font: quoteFont },
+      quote: {
+        // Sits against the right edge, but on very wide screens it stays docked
+        // beside the wheel (Figma spacing: ~200px past the widest name) instead
+        // of drifting off and leaving a gulf of empty space.
+        left: Math.min(vw - quoteRight - quoteWidth, 1460 * s),
+        top: vh / 2,
+        width: quoteWidth,
+        font: quoteFont,
+      },
     };
   }
 
