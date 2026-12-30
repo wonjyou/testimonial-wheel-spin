@@ -33,7 +33,7 @@ A scroll-driven testimonial wheel built with React and GSAP. The page pins in pl
 
 | Layout | When | What changes |
 | --- | --- | --- |
-| Desktop | Landscape, 640px wide and up | Follows the Figma comp: side nav, large names on the left arc, quote on the right. Everything scales from the 1920×1080 artboard, and the quote grows faster on big screens (about 29px at 2560 wide). |
+| Desktop | Landscape, 640px wide and up | Follows the Figma comp: side nav, large names on the left arc, quote on the right. Everything scales from the 1920×1080 artboard, and the quote grows faster on big screens (22px at 1920 wide, about 31px at 2560). |
 | Mobile | Portrait screens | Top bar with the menu, label and "Let's connect". A compact wheel with a gentler curve sits in the upper part, and the quote below it. Names scale with the screen, and the quote's type steps down from 18px to 14px to fit its panel. |
 
 Quotes that still don't fit scroll inside their panel, with a fade at the bottom edge when there's more. On shorter desktop screens the nav's section list hides so it doesn't run into the "Let's connect" tab.

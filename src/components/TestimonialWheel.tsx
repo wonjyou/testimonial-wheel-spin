@@ -58,10 +58,10 @@ function measure(): Geometry {
     const s = Math.min(vw / 1920, vh / 1080);
     const step = 108 * s;
     const radius = 532 * s;
-    // The quote grows faster than the rest on big screens (20px at 1920, ~29px
+    // The quote grows faster than the rest on big screens (22px at 1920, ~31px
     // at 2560) and its box widens with it, keeping a similar line length,
     // without reaching into the names (whose widest row ends near 1260 x s).
-    const quoteFont = Math.max(16, 18 * s, 26 * s - 6);
+    const quoteFont = Math.max(16, 18 * s, 26 * s - 6) + (vw >= 1440 ? 2 : 0); // +2px on larger screens
     const quoteRight = Math.max(24, 48 * s);
     const quoteWidth = Math.max(300, Math.min(quoteFont * 24.3, vw - quoteRight - 1260 * s));
     return {
